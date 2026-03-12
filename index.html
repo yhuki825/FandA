@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F&A合同会社 | Growth & Wellness</title>
+  <meta name="description" content="F&A合同会社 - 人材育成からウェルネスまで、多角的なアプローチで個人と企業の健やかな成長をサポートします。" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===================================
+       CSS Custom Properties
+    =================================== */
+    :root {
+      --color-primary: #059669;
+      --color-primary-dark: #047857;
+      --color-primary-light: #d1fae5;
+      --color-primary-50: #ecfdf5;
+      --color-accent: #10b981;
+      --color-dark: #0f172a;
+      --color-dark-700: #334155;
+      --color-dark-500: #64748b;
+      --color-dark-400: #94a3b8;
+      --color-dark-300: #cbd5e1;
+      --color-dark-100: #f1f5f9;
+      --color-white: #ffffff;
+      --font-ja: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+      --font-en: 'Inter', sans-serif;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+      --shadow-lg: 0 10px 25px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.04);
+      --shadow-xl: 0 20px 40px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.04);
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --radius-full: 9999px;
+    }
+
+    /* ===================================
+       Reset & Base
+    =================================== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-ja);
+      color: var(--color-dark);
+      background-color: var(--color-dark-100);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: color 0.3s ease;
+    }
+
+    /* ===================================
+       Scroll Animations
+    =================================== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .fade-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .fade-left.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .fade-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .fade-right.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.2s; }
+    .stagger-3 { transition-delay: 0.3s; }
+    .stagger-4 { transition-delay: 0.4s; }
+    .stagger-5 { transition-delay: 0.5s; }
+
+    /* ===================================
+       Navigation
+    =================================== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 20px 0;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav.scrolled {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 1px 20px rgba(0, 0, 0, 0.06);
+      padding: 12px 0;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-logo-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-family: var(--font-en);
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-logo-text {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.05em;
+      color: var(--color-dark);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-en);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-dark-500);
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--color-primary);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--color-primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Mobile Menu Button */
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+      position: relative;
+      z-index: 110;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--color-dark);
+      position: absolute;
+      left: 4px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-toggle span:nth-child(1) { top: 8px; }
+    .nav-toggle span:nth-child(2) { top: 15px; }
+    .nav-toggle span:nth-child(3) { top: 22px; }
+
+    .nav-toggle.active span:nth-child(1) {
+      top: 15px;
+      transform: rotate(45deg);
+    }
+
+    .nav-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-toggle.active span:nth-child(3) {
+      top: 15px;
+      transform: rotate(-45deg);
+    }
+
+    /* Mobile Menu Overlay */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(20px);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .mobile-menu.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .mobile-menu a {
+      font-family: var(--font-en);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-dark);
+      transition: color 0.3s ease;
+    }
+
+    .mobile-menu a:hover {
+      color: var(--color-primary);
+    }
+
+    /* ===================================
+       Hero Section
+    =================================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(236, 253, 245, 0.88) 0%, rgba(241, 245, 249, 0.7) 50%, rgba(209, 250, 229, 0.5) 100%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 120px 24px 80px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      background: rgba(5, 150, 105, 0.1);
+      border: 1px solid rgba(5, 150, 105, 0.2);
+      border-radius: var(--radius-full);
+      font-family: var(--font-en);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-primary-dark);
+      margin-bottom: 32px;
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--color-primary);
+      border-radius: 50%;
+      animation: pulse-dot 2s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.5); }
+    }
+
+    .hero-title {
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 28px;
+      color: var(--color-dark);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title .accent {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      color: var(--color-dark-500);
+      max-width: 560px;
+      margin: 0 auto 40px;
+      line-height: 2;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 36px;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+      color: white;
+      font-weight: 700;
+      font-size: 15px;
+      border-radius: var(--radius-full);
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 30px rgba(5, 150, 105, 0.3);
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(5, 150, 105, 0.4);
+      color: white;
+    }
+
+    .hero-cta svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.3s ease;
+    }
+
+    .hero-cta:hover svg {
+      transform: translateX(4px);
+    }
+
+    /* Scroll Indicator */
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-scroll-text {
+      font-family: var(--font-en);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-dark-400);
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 40px;
+      background: var(--color-dark-300);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-scroll-line::after {
+      content: '';
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--color-primary);
+      animation: scroll-line 2s infinite;
+    }
+
+    @keyframes scroll-line {
+      0% { top: -100%; }
+      100% { top: 100%; }
+    }
+
+    /* ===================================
+       Section Common
+    =================================== */
+    .section {
+      padding: 120px 24px;
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 72px;
+    }
+
+    .section-label {
+      font-family: var(--font-en);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      color: var(--color-dark);
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-line {
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+      margin: 0 auto 20px;
+      border-radius: 2px;
+    }
+
+    .section-subtitle {
+      font-size: 15px;
+      color: var(--color-dark-500);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* ===================================
+       About Section
+    =================================== */
+    .about {
+      background: var(--color-white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-image-wrapper {
+      position: relative;
+    }
+
+    .about-image-wrapper img {
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-xl);
+      position: relative;
+      z-index: 2;
+    }
+
+    .about-image-deco {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      width: 200px;
+      height: 200px;
+      background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary-50));
+      border-radius: 50%;
+      z-index: 1;
+    }
+
+    .about-image-deco-2 {
+      position: absolute;
+      top: -16px;
+      left: -16px;
+      width: 80px;
+      height: 80px;
+      border: 3px solid var(--color-primary-light);
+      border-radius: 50%;
+      z-index: 1;
+    }
+
+    .about-text h2 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .about-text h2 .line {
+      width: 40px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+      border-radius: 2px;
+    }
+
+    .about-lead {
+      font-size: 18px;
+      color: var(--color-dark-700);
+      line-height: 2;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .about-body {
+      font-size: 15px;
+      color: var(--color-dark-500);
+      line-height: 2;
+      margin-bottom: 36px;
+    }
+
+    .about-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .about-card {
+      padding: 24px;
+      background: var(--color-dark-100);
+      border-radius: var(--radius-lg);
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+    }
+
+    .about-card:hover {
+      background: var(--color-primary-50);
+      border-color: var(--color-primary-light);
+      transform: translateY(-2px);
+    }
+
+    .about-card-title {
+      font-family: var(--font-en);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--color-primary);
+      font-style: italic;
+      margin-bottom: 4px;
+    }
+
+    .about-card-desc {
+      font-size: 13px;
+      color: var(--color-dark-500);
+      font-weight: 500;
+    }
+
+    /* ===================================
+       Services Section
+    =================================== */
+    .services {
+      background: var(--color-dark-100);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--color-white);
+      padding: 40px 32px;
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--color-primary-50);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      transition: all 0.4s ease;
+    }
+
+    .service-icon svg {
+      width: 28px;
+      height: 28px;
+      color: var(--color-primary);
+      transition: color 0.4s ease;
+    }
+
+    .service-card:hover .service-icon {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    }
+
+    .service-card:hover .service-icon svg {
+      color: white;
+    }
+
+    .service-category {
+      font-family: var(--font-en);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      margin-bottom: 8px;
+    }
+
+    .service-title {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--color-dark);
+    }
+
+    .service-desc {
+      font-size: 14px;
+      color: var(--color-dark-500);
+      line-height: 1.9;
+    }
+
+    /* ===================================
+       Banner Section
+    =================================== */
+    .banner {
+      background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+      padding: 100px 24px;
+    }
+
+    .banner-deco-1 {
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 300px;
+      height: 300px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 50%;
+    }
+
+    .banner-deco-2 {
+      position: absolute;
+      bottom: -120px;
+      left: -120px;
+      width: 400px;
+      height: 400px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 50%;
+    }
+
+    .banner-deco-3 {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 50%;
+    }
+
+    .banner-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .banner-title {
+      font-size: clamp(24px, 3.5vw, 36px);
+      font-weight: 800;
+      margin-bottom: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .banner-desc {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 2;
+      margin-bottom: 40px;
+    }
+
+    .banner-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .banner-tag {
+      padding: 10px 24px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-full);
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+      transition: all 0.3s ease;
+    }
+
+    .banner-tag:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+    }
+
+    /* ===================================
+       Company Section
+    =================================== */
+    .company {
+      background: var(--color-white);
+    }
+
+    .company-card {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--color-dark-100);
+      border-radius: var(--radius-xl);
+      padding: 48px;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .company-row {
+      display: flex;
+      align-items: flex-start;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--color-dark-300);
+    }
+
+    .company-row:last-child {
+      border-bottom: none;
+    }
+
+    .company-row-label {
+      width: 160px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--color-dark-500);
+    }
+
+    .company-row-label svg {
+      width: 20px;
+      height: 20px;
+      color: var(--color-primary);
+    }
+
+    .company-row-value {
+      flex: 1;
+      font-size: 16px;
+      color: var(--color-dark-700);
+      line-height: 1.8;
+    }
+
+    .company-row-value.name {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--color-dark);
+    }
+
+    .company-note {
+      margin-top: 40px;
+      padding: 28px 32px;
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .company-note-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--color-primary-50);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .company-note-icon svg {
+      width: 24px;
+      height: 24px;
+      color: var(--color-primary);
+    }
+
+    .company-note-text {
+      font-size: 14px;
+      color: var(--color-dark-500);
+      line-height: 1.8;
+    }
+
+    /* ===================================
+       Footer
+    =================================== */
+    .footer {
+      background: var(--color-dark);
+      color: white;
+      padding: 60px 24px 40px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 40px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-family: var(--font-en);
+      font-weight: 800;
+      font-size: 9px;
+    }
+
+    .footer-logo-text {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .footer-links a {
+      font-family: var(--font-en);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-dark-400);
+      letter-spacing: 0.05em;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--color-accent);
+    }
+
+    .footer-copy {
+      text-align: center;
+      font-size: 12px;
+      color: var(--color-dark-500);
+      font-family: var(--font-en);
+    }
+
+    /* ===================================
+       Responsive
+    =================================== */
+    @media (max-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+
+      .hero-content {
+        padding: 140px 24px 100px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .about-image-wrapper {
+        order: 2;
+      }
+
+      .about-text {
+        order: 1;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .company-card {
+        padding: 32px 24px;
+      }
+
+      .company-row {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .company-row-label {
+        width: auto;
+      }
+
+      .footer-top {
+        flex-direction: column;
+        gap: 24px;
+        text-align: center;
+      }
+
+      .company-note {
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+      }
+
+      .section {
+        padding: 80px 20px;
+      }
+
+      .banner {
+        padding: 80px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .about-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .banner-tags {
+        gap: 8px;
+      }
+
+      .banner-tag {
+        padding: 8px 16px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== Navigation ========== -->
+  <nav class="nav" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">F&A</div>
+        <span class="nav-logo-text">F&A合同会社</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#company">Company</a></li>
+      </ul>
+
+      <button class="nav-toggle" id="navToggle" aria-label="メニューを開く">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" onclick="closeMobileMenu()">About</a>
+    <a href="#services" onclick="closeMobileMenu()">Services</a>
+    <a href="#company" onclick="closeMobileMenu()">Company</a>
+  </div>
+
+  <!-- ========== Hero Section ========== -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=2000" alt="Office space" loading="eager" />
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge fade-up">
+        <span class="hero-badge-dot"></span>
+        Growth & Wellness
+      </div>
+
+      <h1 class="hero-title fade-up stagger-1">
+        可能性を育み、<br />
+        <span class="accent">豊かな未来</span>を創る。
+      </h1>
+
+      <p class="hero-desc fade-up stagger-2">
+        F&A合同会社は、人材育成からウェルネスまで、<br />
+        多角的なアプローチで、個人と企業の健やかな成長をサポートします。
+      </p>
+
+      <a href="#services" class="hero-cta fade-up stagger-3">
+        事業内容を見る
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+      </a>
+    </div>
+
+    <div class="hero-scroll">
+      <span class="hero-scroll-text">Scroll</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ========== About Section ========== -->
+  <section id="about" class="section about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-image-wrapper fade-left">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=1000" alt="Education and Teamwork" />
+          <div class="about-image-deco"></div>
+          <div class="about-image-deco-2"></div>
+        </div>
+
+        <div class="about-text fade-right">
+          <h2>
+            <span class="line"></span>
+            私たちの想い
+          </h2>
+          <p class="about-lead">
+            「学び」と「癒やし」は、人間がより良く生きるための車の両輪であると私たちは考えます。
+          </p>
+          <p class="about-body">
+            教育を通じた能力開発と、アロマや健康促進製品を通じた心身のケア。
+            これら一見異なる事業領域は、すべて「人が本来持っている力を発揮する」という一点で繋がっています。
+            神宮前の地から、新しい時代のライフスタイルとキャリアを提案してまいります。
+          </p>
+          <div class="about-cards">
+            <div class="about-card fade-up stagger-1">
+              <div class="about-card-title">Mind</div>
+              <div class="about-card-desc">個の力を引き出す</div>
+            </div>
+            <div class="about-card fade-up stagger-2">
+              <div class="about-card-title">Body</div>
+              <div class="about-card-desc">健やかな基盤を作る</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Services Section ========== -->
+  <section id="services" class="section services">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <span class="section-label">Our Services</span>
+        <h2 class="section-title">事業内容</h2>
+        <div class="section-line"></div>
+        <p class="section-subtitle">教育からプロダクト販売まで、多角的なソリューションを提供しています。</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Service 1 -->
+        <div class="service-card fade-up stagger-1">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg>
+          </div>
+          <div class="service-category">Education</div>
+          <h3 class="service-title">教育・人材育成</h3>
+          <p class="service-desc">個人の能力を最大限に引き出すための教育事業およびコンサルティングを展開しています。</p>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card fade-up stagger-2">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1.001A3.75 3.75 0 0012 18z" /></svg>
+          </div>
+          <div class="service-category">Wellness</div>
+          <h3 class="service-title">アロマ・ライフスタイル</h3>
+          <p class="service-desc">厳選されたアロマオイルや日用雑貨の販売を通じ、質の高い暮らしを提案します。</p>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card fade-up stagger-3">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" /></svg>
+          </div>
+          <div class="service-category">Health</div>
+          <h3 class="service-title">健康促進・キッズサポート</h3>
+          <p class="service-desc">大人から子どもまで、健やかな身体作りを支える製品販売とサポート業務を行っています。</p>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-card fade-up stagger-4">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.148 2.148A12.061 12.061 0 0116.5 7.605" /></svg>
+          </div>
+          <div class="service-category">Event</div>
+          <h3 class="service-title">研修・イベント運営</h3>
+          <p class="service-desc">各種セミナーや講演会の企画から運営まで、学びの場をトータルにプロデュースします。</p>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="service-card fade-up stagger-5">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" /></svg>
+          </div>
+          <div class="service-category">Digital</div>
+          <h3 class="service-title">デジタルマーケティング</h3>
+          <p class="service-desc">インターネット広告や番組配信を通じて、価値ある情報を社会へ届けます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Banner Section ========== -->
+  <section class="banner">
+    <div class="banner-deco-1"></div>
+    <div class="banner-deco-2"></div>
+    <div class="banner-deco-3"></div>
+
+    <div class="banner-inner fade-up">
+      <h2 class="banner-title">多様なニーズに応えるコンサルティング</h2>
+      <p class="banner-desc">
+        研修の企画・立案から、最新の広告戦略、子どもたちの健康サポートまで、<br />
+        各分野の専門性を活かし、クライアントの事業を力強くバックアップします。
+      </p>
+      <div class="banner-tags">
+        <span class="banner-tag">研修企画</span>
+        <span class="banner-tag">番組配信</span>
+        <span class="banner-tag">広告運用</span>
+        <span class="banner-tag">商品開発</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Company Section ========== -->
+  <section id="company" class="section company">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <span class="section-label">Company</span>
+        <h2 class="section-title">会社概要</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="company-card fade-up">
+        <div class="company-row">
+          <div class="company-row-label">
+            <!-- Globe icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" /></svg>
+            会社名
+          </div>
+          <div class="company-row-value name">F&A合同会社</div>
+        </div>
+
+        <div class="company-row">
+          <div class="company-row-label">
+            <!-- User icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>
+            代表者
+          </div>
+          <div class="company-row-value">桐山 佳暢子</div>
+        </div>
+
+        <div class="company-row">
+          <div class="company-row-label">
+            <!-- MapPin icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+            所在地
+          </div>
+          <div class="company-row-value">
+            〒150-0001<br />
+            東京都渋谷区神宮前六丁目 23番4号<br />
+            桑野ビル2階
+          </div>
+        </div>
+
+        <div class="company-note">
+          <div class="company-note-icon">
+            <!-- Users icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" /></svg>
+          </div>
+          <p class="company-note-text">多様なバックグラウンドを持つプロフェッショナルが、皆様の事業を後押しいたします。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Footer ========== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-logo">
+          <div class="footer-logo-icon">F&A</div>
+          <span class="footer-logo-text">F&A合同会社</span>
+        </div>
+        <div class="footer-links">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#company">Company</a>
+        </div>
+      </div>
+      <div class="footer-copy">
+        &copy; 2026 F&A LLC. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== JavaScript ========== -->
+  <script>
+    // --- Navigation scroll effect ---
+    const navbar = document.getElementById('navbar');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // --- Mobile menu toggle ---
+    const navToggle = document.getElementById('navToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+      document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+    });
+
+    function closeMobileMenu() {
+      navToggle.classList.remove('active');
+      mobileMenu.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // --- Scroll animations (Intersection Observer) ---
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px 0px -60px 0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-up, .fade-left, .fade-right').forEach(el => {
+      observer.observe(el);
+    });
+
+    // --- Smooth scroll for anchor links ---
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) {
+          const offset = 80;
+          const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
